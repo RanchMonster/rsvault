@@ -15,11 +15,7 @@ use std::{
     sync::LazyLock,
 };
 
-use crate::{
-    encryption_error,
-    error::VaultError,
-    io_error, unexpected_error,
-};
+use crate::{encryption_error, error::VaultError, io_error, unexpected_error};
 static HASHER: LazyLock<Argon2> = LazyLock::new(|| Argon2::default());
 macro_rules! salt_string {
     ($salt:expr) => {
@@ -52,6 +48,12 @@ pub struct Vault {
     master_salt: Vec<u8>,
 }
 impl Vault {
+    pub fn new() -> Self {
+        Self {
+            entries: Vec::new(),
+            master_salt: Vec::new(),
+        }
+    }
     #[inline]
     pub fn add_entry<S: AsRef<str>>(
         &mut self,
